@@ -158,7 +158,7 @@ describe('threatDragonModelSchema refusals', () => {
         modelWith((model) => {
           firstCell(model).attrs!['.element-shape'] = {
             [attr]: 'alert(1)',
-          } as never;
+          };
         }),
       );
       expect(issues).toContainEqual({
@@ -198,7 +198,7 @@ describe('threatDragonModelSchema refusals', () => {
     /** Labels only exist on flow and boundary cells, so switch the cell type. */
     const flowModelWithLabels = (labels: unknown[]) =>
       modelWith((model) => {
-        firstCell(model).type = 'tm.Flow' as never;
+        firstCell(model).type = 'tm.Flow';
         (firstCell(model) as unknown as { labels?: unknown[] }).labels = labels;
       });
 
